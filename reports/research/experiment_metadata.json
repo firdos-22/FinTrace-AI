@@ -1,0 +1,23 @@
+{
+    "dataset": "C:\\Users\\Windows\\Documents\\FairGuardAI\\data\\processed\\reconstructed_test.csv",
+    "samples": 60000,
+    "fraud_samples": 36,
+    "non_fraud_samples": 59964,
+    "fraud_prevalence": 0.0006,
+    "common_threshold": 0.5,
+    "models": [
+        "Majority Baseline",
+        "Original Random Forest",
+        "Optimized Candidate"
+    ],
+    "candidate_included": true,
+    "target_column": "isFraud",
+    "limitations": [
+        "Results apply only to the supplied dataset.",
+        "Dataset independence must be verified.",
+        "Threshold tuning on this evaluation set is descriptive only.",
+        "Transaction data may be synthetic.",
+        "Calibration estimates are uncertain when positive samples are scarce.",
+        "Results do not establish real-world deployment performance."
+    ]
+}

@@ -1,0 +1,333 @@
+{
+    "dataset_info": {
+        "dataset_path": "C:\\Users\\Windows\\Documents\\FairGuardAI\\data\\raw\\PS_20174392719_1491204439457_log.csv",
+        "subset_rows": 300000,
+        "total_class_distribution": {
+            "0": 299819,
+            "1": 181
+        },
+        "train_rows": 192000,
+        "train_fraud_count": 116,
+        "val_rows": 48000,
+        "val_fraud_count": 29,
+        "test_rows": 60000,
+        "test_fraud_count": 36,
+        "raw_features": [
+            "type",
+            "amount",
+            "oldbalanceOrg",
+            "newbalanceOrig",
+            "oldbalanceDest",
+            "newbalanceDest"
+        ],
+        "encoded_feature_columns": [
+            "amount",
+            "oldbalanceOrg",
+            "newbalanceOrig",
+            "oldbalanceDest",
+            "newbalanceDest",
+            "type_CASH_IN",
+            "type_CASH_OUT",
+            "type_DEBIT",
+            "type_PAYMENT",
+            "type_TRANSFER"
+        ],
+        "outer_test_size": 0.2,
+        "inner_val_size_of_train": 0.2,
+        "random_state": 42
+    },
+    "selection_rule": "Maximize validation recall subject to validation precision >= 0.30; tie-break by validation F2-score, then validation precision, then higher threshold. Fallback if no threshold meets precision constraint: maximize validation F2-score (tie-break by validation precision, then higher threshold).",
+    "threshold_candidates": [
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7
+    ],
+    "saved_baseline_reference": {
+        "accuracy": 0.9991333333333333,
+        "precision": 0.32608695652173914,
+        "recall": 0.4166666666666667,
+        "f1_score": 0.36585365853658536,
+        "average_precision": 0.36203315195729485
+    },
+    "selected_candidate_id": "Exp_C",
+    "candidate_model_path": "C:\\Users\\Windows\\Documents\\FairGuardAI\\models\\transaction_optimized_candidate.joblib",
+    "experiments": [
+        {
+            "id": "Exp_A",
+            "label": "Experiment A: Baseline RF (threshold=0.50)",
+            "algorithm": "RandomForestClassifier",
+            "params": {
+                "n_estimators": 100,
+                "max_depth": 15,
+                "min_samples_leaf": 2,
+                "class_weight": "balanced",
+                "n_jobs": 2,
+                "random_state": 42
+            },
+            "tune_threshold": false,
+            "selected_threshold": 0.5,
+            "constraint_satisfied": true,
+            "fallback_used": false,
+            "validation_selection_rule": "Fixed default threshold 0.50",
+            "validation_metrics": {
+                "threshold": 0.5,
+                "accuracy": 0.999375,
+                "precision": 0.48717948717948717,
+                "recall": 0.6551724137931034,
+                "f1_score": 0.5588235294117647,
+                "f2_score": 0.6129032258064516,
+                "average_precision": 0.6556681000271245,
+                "true_negatives": 47951,
+                "false_positives": 20,
+                "false_negatives": 10,
+                "true_positives": 19,
+                "confusion_matrix": [
+                    [
+                        47951,
+                        20
+                    ],
+                    [
+                        10,
+                        19
+                    ]
+                ]
+            },
+            "test_metrics": {
+                "threshold": 0.5,
+                "accuracy": 0.9990833333333333,
+                "precision": 0.2978723404255319,
+                "recall": 0.3888888888888889,
+                "f1_score": 0.3373493975903614,
+                "f2_score": 0.36649214659685864,
+                "average_precision": 0.36622457341141385,
+                "true_negatives": 59931,
+                "false_positives": 33,
+                "false_negatives": 22,
+                "true_positives": 14,
+                "confusion_matrix": [
+                    [
+                        59931,
+                        33
+                    ],
+                    [
+                        22,
+                        14
+                    ]
+                ]
+            },
+            "training_time_seconds": 9.2744,
+            "source_fit_time_seconds": 9.2744
+        },
+        {
+            "id": "Exp_B",
+            "label": "Experiment B: Baseline RF (validation-tuned threshold)",
+            "algorithm": "RandomForestClassifier",
+            "params": {
+                "n_estimators": 100,
+                "max_depth": 15,
+                "min_samples_leaf": 2,
+                "class_weight": "balanced",
+                "n_jobs": 2,
+                "random_state": 42
+            },
+            "tune_threshold": true,
+            "selected_threshold": 0.35,
+            "constraint_satisfied": true,
+            "fallback_used": false,
+            "validation_selection_rule": "Maximize validation recall subject to validation precision >= 0.30; tie-break by validation F2-score, then validation precision, then higher threshold. Fallback if no threshold meets precision constraint: maximize validation F2-score (tie-break by validation precision, then higher threshold).",
+            "validation_metrics": {
+                "threshold": 0.35,
+                "accuracy": 0.9989375,
+                "precision": 0.3382352941176471,
+                "recall": 0.7931034482758621,
+                "f1_score": 0.4742268041237113,
+                "f2_score": 0.625,
+                "average_precision": 0.6556681000271245,
+                "true_negatives": 47926,
+                "false_positives": 45,
+                "false_negatives": 6,
+                "true_positives": 23,
+                "confusion_matrix": [
+                    [
+                        47926,
+                        45
+                    ],
+                    [
+                        6,
+                        23
+                    ]
+                ]
+            },
+            "test_metrics": {
+                "threshold": 0.35,
+                "accuracy": 0.9987,
+                "precision": 0.21621621621621623,
+                "recall": 0.4444444444444444,
+                "f1_score": 0.2909090909090909,
+                "f2_score": 0.3669724770642202,
+                "average_precision": 0.36622457341141385,
+                "true_negatives": 59906,
+                "false_positives": 58,
+                "false_negatives": 20,
+                "true_positives": 16,
+                "confusion_matrix": [
+                    [
+                        59906,
+                        58
+                    ],
+                    [
+                        20,
+                        16
+                    ]
+                ]
+            },
+            "training_time_seconds": 0.0,
+            "source_fit_time_seconds": 9.2744
+        },
+        {
+            "id": "Exp_C",
+            "label": "Experiment C: Alt-Weighted RF {0:1, 1:100} (validation-tuned)",
+            "algorithm": "RandomForestClassifier",
+            "params": {
+                "n_estimators": 100,
+                "max_depth": 15,
+                "min_samples_leaf": 2,
+                "class_weight": {
+                    "0": 1,
+                    "1": 100
+                },
+                "n_jobs": 2,
+                "random_state": 42
+            },
+            "tune_threshold": true,
+            "selected_threshold": 0.25,
+            "constraint_satisfied": true,
+            "fallback_used": false,
+            "validation_selection_rule": "Maximize validation recall subject to validation precision >= 0.30; tie-break by validation F2-score, then validation precision, then higher threshold. Fallback if no threshold meets precision constraint: maximize validation F2-score (tie-break by validation precision, then higher threshold).",
+            "validation_metrics": {
+                "threshold": 0.25,
+                "accuracy": 0.9992291666666666,
+                "precision": 0.42592592592592593,
+                "recall": 0.7931034482758621,
+                "f1_score": 0.5542168674698795,
+                "f2_score": 0.6764705882352942,
+                "average_precision": 0.6787737019826381,
+                "true_negatives": 47940,
+                "false_positives": 31,
+                "false_negatives": 6,
+                "true_positives": 23,
+                "confusion_matrix": [
+                    [
+                        47940,
+                        31
+                    ],
+                    [
+                        6,
+                        23
+                    ]
+                ]
+            },
+            "test_metrics": {
+                "threshold": 0.25,
+                "accuracy": 0.9989,
+                "precision": 0.265625,
+                "recall": 0.4722222222222222,
+                "f1_score": 0.34,
+                "f2_score": 0.40865384615384615,
+                "average_precision": 0.4458553491065099,
+                "true_negatives": 59917,
+                "false_positives": 47,
+                "false_negatives": 19,
+                "true_positives": 17,
+                "confusion_matrix": [
+                    [
+                        59917,
+                        47
+                    ],
+                    [
+                        19,
+                        17
+                    ]
+                ]
+            },
+            "training_time_seconds": 17.0592,
+            "source_fit_time_seconds": 17.0592
+        },
+        {
+            "id": "Exp_D",
+            "label": "Experiment D: HistGradientBoostingClassifier (validation-tuned)",
+            "algorithm": "HistGradientBoostingClassifier",
+            "params": {
+                "max_iter": 200,
+                "learning_rate": 0.05,
+                "max_leaf_nodes": 31,
+                "min_samples_leaf": 20,
+                "class_weight": "balanced",
+                "random_state": 42
+            },
+            "tune_threshold": true,
+            "selected_threshold": 0.65,
+            "constraint_satisfied": false,
+            "fallback_used": true,
+            "validation_selection_rule": "Maximize validation recall subject to validation precision >= 0.30; tie-break by validation F2-score, then validation precision, then higher threshold. Fallback if no threshold meets precision constraint: maximize validation F2-score (tie-break by validation precision, then higher threshold).",
+            "validation_metrics": {
+                "threshold": 0.65,
+                "accuracy": 0.9961458333333333,
+                "precision": 0.0979381443298969,
+                "recall": 0.6551724137931034,
+                "f1_score": 0.17040358744394618,
+                "f2_score": 0.3064516129032258,
+                "average_precision": 0.2943897627415817,
+                "true_negatives": 47796,
+                "false_positives": 175,
+                "false_negatives": 10,
+                "true_positives": 19,
+                "confusion_matrix": [
+                    [
+                        47796,
+                        175
+                    ],
+                    [
+                        10,
+                        19
+                    ]
+                ]
+            },
+            "test_metrics": {
+                "threshold": 0.65,
+                "accuracy": 0.99595,
+                "precision": 0.07407407407407407,
+                "recall": 0.5,
+                "f1_score": 0.12903225806451613,
+                "f2_score": 0.23255813953488372,
+                "average_precision": 0.1824358346796685,
+                "true_negatives": 59739,
+                "false_positives": 225,
+                "false_negatives": 18,
+                "true_positives": 18,
+                "confusion_matrix": [
+                    [
+                        59739,
+                        225
+                    ],
+                    [
+                        18,
+                        18
+                    ]
+                ]
+            },
+            "training_time_seconds": 1.6003,
+            "source_fit_time_seconds": 1.6003
+        }
+    ]
+}

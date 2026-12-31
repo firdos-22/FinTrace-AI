@@ -1,0 +1,42 @@
+﻿# Python environments
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local experiment storage
+mlflow_data/
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-*
+
+# Local datasets
+data/
+*.csv
+*.parquet
+
+# Development backups and repair scripts
+*.bak
+app_before_*.py
+app_inspection_*.txt
+fix_shap.py
+repair_shap_dashboard.py
+upgrade_dashboard.py
+integrate_research_dashboard.py
+
+# Editor and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Explicit research report exceptions
+!reports/**/*.csv
+
+# Streamlit secrets must never be committed
+.streamlit/secrets.toml
